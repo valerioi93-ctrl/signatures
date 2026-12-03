@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Anteprima firma Porto Cervo Elite</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<script>
+  // Simula l'ambiente di Outlook solo per l'anteprima
+  window.Office = { onReady: function () {}, actions: { associate: function () {} }, context: {} };
+</script>
+<script src="launchevent.js"></script>
+</head>
+<body style="margin:0;padding:40px;background:#f3f3f3;font-family:'Segoe UI',Arial,sans-serif;">
+<div style="max-width:640px;background:#fff;padding:32px 40px;border:1px solid #e5e5e5;">
+  <p style="margin:0 0 6px 0;font-size:14px;line-height:20px;">Buongiorno Marco,</p>
+  <p style="margin:0 0 6px 0;font-size:14px;line-height:20px;">ti confermo la disponibilità per sabato. Ci sentiamo domani per i dettagli.</p>
+  <p style="margin:0 0 24px 0;font-size:14px;line-height:20px;">Un saluto,</p>
+  <div id="firma"></div>
+</div>
+<script>
+  var email = (new URLSearchParams(location.search).get('u') || 'valerio@portocervoelite.com').toLowerCase();
+  var p = PERSONE[email];
+  document.getElementById('firma').innerHTML = p ? creaFirma(p) : 'Persona non trovata: ' + email;
+</script>
+</body>
+</html>
