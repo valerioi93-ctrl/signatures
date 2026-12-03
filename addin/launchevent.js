@@ -12,8 +12,8 @@ var BLU = "#1F5A8A";
 var FONT = "Jost, 'Century Gothic', Futura, Arial, sans-serif";
 
 var SEDE = {
-  riga1: "Lo Smeraldo Business Center, 24 &middot; Loc. Abbiadori",
-  riga2: "07021 Arzachena (SS) &middot; Italia"
+  riga1: "Lo Smeraldo Business Center, 24",
+  riga2: "Loc. Abbiadori &middot; 07021 Arzachena (SS)"
 };
 
 var PERSONE = {
@@ -46,30 +46,32 @@ var PERSONE = {
   }
 };
 
+var T = '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;';
+
 function riga(icona, contenuto) {
   return '<tr>' +
-    '<td width="22" valign="top" style="width:22px;padding:3px 0 3px 0;vertical-align:top;">' +
-    '<img src="' + BASE + '/firma/icon-' + icona + '.png" width="13" height="13" alt="" style="display:block;border:0;width:13px;height:13px;">' +
+    '<td width="24" valign="top" style="width:24px;padding:3px 0 0 0;vertical-align:top;">' +
+    '<img src="' + BASE + '/firma/icon-' + icona + '.png" width="14" height="14" alt="" style="display:block;border:0;width:14px;height:14px;">' +
     '</td>' +
-    '<td valign="top" style="padding:0 0 3px 0;font-family:' + FONT + ';font-size:12px;line-height:18px;color:#2b2b2b;vertical-align:top;">' +
+    '<td valign="top" style="padding:0 0 2px 0;font-family:' + FONT + ';font-size:13px;line-height:20px;color:#2b2b2b;vertical-align:top;">' +
     contenuto + '</td></tr>';
 }
 
 function logo(href, file, alt, w) {
   return '<td valign="middle" style="vertical-align:middle;">' +
     '<a href="' + href + '" target="_blank" style="text-decoration:none;">' +
-    '<img src="' + BASE + '/firma/' + file + '" width="' + w + '" height="74" alt="' + alt + '" style="display:block;border:0;width:' + w + 'px;height:74px;">' +
+    '<img src="' + BASE + '/firma/' + file + '" width="' + w + '" height="52" alt="' + alt + '" style="display:block;border:0;width:' + w + 'px;height:52px;">' +
     '</a></td>';
 }
 
 function separatore() {
-  return '<td width="24" style="width:24px;font-size:0;line-height:0;">&nbsp;</td>' +
+  return '<td width="20" style="width:20px;font-size:0;line-height:0;">&nbsp;</td>' +
     '<td width="1" valign="middle" style="width:1px;vertical-align:middle;">' +
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
-        '<td width="1" height="46" bgcolor="#cdcdcd" style="width:1px;height:46px;background-color:#cdcdcd;font-size:0;line-height:0;">&nbsp;</td>' +
+      T + '"><tr>' +
+        '<td width="1" height="30" bgcolor="#d0d0d0" style="width:1px;height:30px;background-color:#d0d0d0;font-size:0;line-height:0;">&nbsp;</td>' +
       '</tr></table>' +
     '</td>' +
-    '<td width="24" style="width:24px;font-size:0;line-height:0;">&nbsp;</td>';
+    '<td width="20" style="width:20px;font-size:0;line-height:0;">&nbsp;</td>';
 }
 
 function creaFirma(p) {
@@ -82,41 +84,43 @@ function creaFirma(p) {
   }
 
   var ruolo = p.ruolo ? '<div style="font-family:' + FONT + ';font-size:10px;font-weight:500;line-height:16px;letter-spacing:2.4px;color:#6b6b6b;">' + p.ruolo.toUpperCase() + '</div>' : '';
+  var foto = p.foto ?
+    '<td width="80" valign="middle" style="width:80px;padding:0 16px 0 0;vertical-align:middle;">' +
+      '<img src="' + p.foto + '" width="64" height="64" alt="' + p.nome + '" style="display:block;border:0;width:64px;height:64px;border-radius:50%;">' +
+    '</td>' : '';
 
   return '' +
-    '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="width:520px;border-collapse:collapse;font-family:' + FONT + ';color:#2b2b2b;">' +
-    // Foto e dati
+    T + 'width:400px;font-family:' + FONT + ';color:#2b2b2b;" width="400">' +
+    // Intestazione: foto + nome, ruolo e linea blu
     '<tr><td style="padding:0;">' +
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
-        '<td width="100" valign="top" style="width:100px;padding:0 20px 0 0;vertical-align:top;">' +
-          '<img src="' + p.foto + '" width="80" height="80" alt="' + p.nome + '" style="display:block;border:0;width:80px;height:80px;border-radius:50%;">' +
-        '</td>' +
-        '<td valign="top" style="vertical-align:top;">' +
+      T + '"><tr>' + foto +
+        '<td valign="middle" style="vertical-align:middle;">' +
           '<div style="font-family:' + FONT + ';font-size:22px;font-weight:400;line-height:28px;letter-spacing:0.3px;color:#1f1f1f;">' + p.nome + '</div>' +
           ruolo +
-          '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td style="padding:10px 0 10px 0;">' +
-            '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
+          T + '"><tr><td style="padding:8px 0 0 0;">' +
+            T + '"><tr>' +
               '<td width="36" height="2" bgcolor="' + BLU + '" style="width:36px;height:2px;background-color:' + BLU + ';font-size:0;line-height:0;">&nbsp;</td>' +
             '</tr></table>' +
           '</td></tr></table>' +
-          '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">' + contatti + '</table>' +
         '</td>' +
       '</tr></table>' +
     '</td></tr>' +
-    // Loghi cliccabili
-    '<tr><td style="padding:22px 0 4px 0;">' +
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
-        logo("https://www.portocervoevents.com", "logo-pce-events.png", "Porto Cervo Events", 125) +
+    // Contatti, allineati al bordo sinistro della foto
+    '<tr><td style="padding:18px 0 0 0;">' + T + '">' + contatti + '</table></td></tr>' +
+    // Banner con loghi cliccabili
+    '<tr><td style="padding:20px 0 0 0;">' +
+      T + '"><tr>' +
+        logo("https://www.portocervoevents.com", "banner-events.png", "Porto Cervo Events", 110) +
         separatore() +
-        logo("https://www.azure-elite.com", "logo-azure-elite.png", "Azure Elite", 67) +
+        logo("https://www.azure-elite.com", "banner-azure-elite.png", "Azure Elite", 47) +
         separatore() +
-        logo("https://www.portocervobeachlife.com", "logo-pc-beachlife.png", "Porto Cervo Beach Life", 131) +
+        logo("https://www.portocervobeachlife.com", "banner-beachlife.png", "Porto Cervo Beach Life", 110) +
       '</tr></table>' +
     '</td></tr>' +
-    // Disclaimer
-    '<tr><td style="padding:16px 0 0 0;">' +
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="width:520px;border-collapse:collapse;"><tr>' +
-        '<td style="border-top:1px solid #ececec;padding:10px 0 0 0;font-family:' + FONT + ';font-size:10px;font-weight:300;line-height:14px;color:#8a8a8a;">' +
+    // Privacy, larga quanto il banner e giustificata
+    '<tr><td style="padding:18px 0 0 0;">' +
+      T + 'width:349px;" width="349"><tr>' +
+        '<td lang="en" style="border-top:1px solid #e6e6e6;padding:10px 0 0 0;font-family:' + FONT + ';font-size:10px;font-weight:400;line-height:14px;color:#767676;text-align:justify;">' +
           'The information contained in this e-mail and in any file transmitted with it is confidential and may be privileged for the sole use of the designated addressee. Dissemination, copying, printing or use by anybody else is unauthorized. If you are not the intended recipient, please delete this message.' +
         '</td>' +
       '</tr></table>' +
