@@ -88,8 +88,8 @@ function creaFirma(p) {
     // Foto e dati
     '<tr><td style="padding:0;">' +
       '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
-        '<td width="88" valign="top" style="width:88px;padding:2px 20px 0 0;vertical-align:top;">' +
-          '<img src="' + p.foto + '" width="68" height="68" alt="' + p.nome + '" style="display:block;border:0;width:68px;height:68px;border-radius:50%;">' +
+        '<td width="100" valign="top" style="width:100px;padding:0 20px 0 0;vertical-align:top;">' +
+          '<img src="' + p.foto + '" width="80" height="80" alt="' + p.nome + '" style="display:block;border:0;width:80px;height:80px;border-radius:50%;">' +
         '</td>' +
         '<td valign="top" style="vertical-align:top;">' +
           '<div style="font-family:' + FONT + ';font-size:22px;font-weight:400;line-height:28px;letter-spacing:0.3px;color:#1f1f1f;">' + p.nome + '</div>' +
