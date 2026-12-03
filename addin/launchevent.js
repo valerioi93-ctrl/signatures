@@ -85,8 +85,8 @@ function creaFirma(p) {
 
   var ruolo = p.ruolo ? '<div style="font-family:' + FONT + ';font-size:10px;font-weight:500;line-height:16px;letter-spacing:2.4px;color:#6b6b6b;">' + p.ruolo.toUpperCase() + '</div>' : '';
   var foto = p.foto ?
-    '<td width="88" valign="middle" style="width:88px;padding:0 16px 0 0;vertical-align:middle;">' +
-      '<img src="' + p.foto + '" width="72" height="72" alt="' + p.nome + '" style="display:block;border:0;width:72px;height:72px;border-radius:50%;">' +
+    '<td width="96" valign="middle" style="width:96px;padding:0 16px 0 0;vertical-align:middle;">' +
+      '<img src="' + p.foto + '" width="80" height="80" alt="' + p.nome + '" style="display:block;border:0;width:80px;height:80px;border-radius:50%;">' +
     '</td>' : '';
 
   return '' +
