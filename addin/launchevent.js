@@ -64,7 +64,11 @@ function logo(href, file, alt, w) {
 
 function separatore() {
   return '<td width="24" style="width:24px;font-size:0;line-height:0;">&nbsp;</td>' +
-    '<td width="1" height="46" bgcolor="#cdcdcd" style="width:1px;height:46px;background-color:#cdcdcd;font-size:0;line-height:0;">&nbsp;</td>' +
+    '<td width="1" valign="middle" style="width:1px;vertical-align:middle;">' +
+      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
+        '<td width="1" height="46" bgcolor="#cdcdcd" style="width:1px;height:46px;background-color:#cdcdcd;font-size:0;line-height:0;">&nbsp;</td>' +
+      '</tr></table>' +
+    '</td>' +
     '<td width="24" style="width:24px;font-size:0;line-height:0;">&nbsp;</td>';
 }
 
